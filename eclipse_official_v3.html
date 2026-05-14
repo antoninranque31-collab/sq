@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eclipse Official</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07080f;
+  --bg2:#0c0e1a;
+  --bg3:#11142a;
+  --border:#1e2240;
+  --green:#39ff14;
+  --green2:#86efac;
+  --green3:#22c55e;
+  --glow:rgba(57,255,20,0.4);
+  --glow2:rgba(57,255,20,0.6);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:#e8e8f0;min-height:100vh;overflow-x:hidden}
+
+.glow-text{text-shadow:0 0 8px var(--glow),0 0 18px rgba(57,255,20,0.3),0 0 35px rgba(57,255,20,0.15)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:64px;background:rgba(7,8,15,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;letter-spacing:2px;color:#fff}
+.nav-logo span{color:var(--green);text-shadow:0 0 10px var(--glow)}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#888;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.btn-discord{background:var(--green3);color:#000;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:1px;text-decoration:none;transition:all .2s}
+.btn-discord:hover{background:var(--green);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 1rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(57,255,20,0.12) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(57,255,20,0.1);border:1px solid rgba(57,255,20,0.35);color:var(--green);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:6px 18px;border-radius:20px;margin-bottom:2rem;text-shadow:0 0 10px var(--glow)}
+.hero h1{font-family:'Rajdhani',sans-serif;font-size:clamp(52px,10vw,96px);font-weight:700;line-height:.95;letter-spacing:-1px;margin-bottom:.5rem}
+.hero h1 .line1{color:#fff;display:block}
+.hero h1 .line2{color:var(--green);display:block;text-shadow:0 0 30px var(--glow),0 0 60px rgba(57,255,20,0.25)}
+.hero-sub{color:#888;font-size:15px;max-width:440px;line-height:1.6;margin:1.2rem auto 2.5rem}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--green3);color:#000;padding:13px 32px;border-radius:10px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all .2s}
+.btn-primary:hover{background:var(--green);transform:translateY(-2px);box-shadow:0 8px 24px rgba(57,255,20,.35)}
+.btn-secondary{background:transparent;color:#fff;padding:13px 32px;border-radius:10px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:1px solid var(--border);cursor:pointer;transition:all .2s}
+.btn-secondary:hover{border-color:var(--green3);color:var(--green2)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2)}
+.stat{padding:2rem 1rem;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;color:var(--green);text-shadow:0 0 18px var(--glow),0 0 40px rgba(57,255,20,.2)}
+.stat-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#555;margin-top:4px}
+
+/* SECTION */
+section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:3rem}
+.section-header h2{font-family:'Rajdhani',sans-serif;font-size:36px;font-weight:700;color:var(--green);text-shadow:0 0 15px var(--glow),0 0 30px rgba(57,255,20,0.2);display:flex;align-items:center;justify-content:center;gap:10px}
+.section-header p{color:#666;font-size:14px;margin-top:8px}
+.underline{width:50px;height:2px;background:var(--green3);margin:.8rem auto 0;border-radius:2px;box-shadow:0 0 8px var(--glow)}
+
+/* PRODUCT CARDS */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.product-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .25s;cursor:pointer;position:relative}
+.product-card:hover{border-color:var(--green3);transform:translateY(-4px);box-shadow:0 16px 40px rgba(57,255,20,.15)}
+.card-banner{height:150px;position:relative;overflow:hidden;background:#0c0e1a;display:flex;align-items:center;justify-content:center}
+.card-banner img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .4s}
+.product-card:hover .card-banner img{transform:scale(1.05)}
+.card-banner-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;background:linear-gradient(135deg,#0a0a0f,#0d1020,#1a1a2e)}
+.card-banner-placeholder .bp-title{font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:var(--green);text-shadow:0 0 20px var(--glow);letter-spacing:2px}
+.card-banner-placeholder .bp-sub{font-size:10px;color:#444;letter-spacing:3px;text-transform:uppercase}
+.card-banner-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,8,15,0.7) 0%,transparent 60%)}
+.card-badge{position:absolute;top:10px;left:10px;font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 9px;border-radius:4px;text-transform:uppercase;z-index:2}
+.badge-hot{background:#e53e3e;color:#fff}
+.badge-pop{background:var(--green3);color:#000}
+.badge-new{background:#f59e0b;color:#000}
+.card-body{padding:1.2rem}
+.card-name{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:var(--green);text-shadow:0 0 10px var(--glow);margin-bottom:4px}
+.card-desc{font-size:12px;color:#555;line-height:1.5;margin-bottom:14px;min-height:32px}
+.card-price-from{font-size:11px;color:#555;margin-bottom:4px}
+.card-price-from span{color:var(--green);font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;text-shadow:0 0 10px var(--glow)}
+.btn-voir{width:100%;padding:10px;border-radius:8px;border:none;background:linear-gradient(135deg,var(--green3),var(--green));color:#000;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:8px}
+.btn-voir:hover{box-shadow:0 0 20px var(--glow);transform:translateY(-1px)}
+
+/* ===== MODAL PRODUIT ===== */
+.prod-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:300;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px)}
+.prod-overlay.open{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.prod-modal{background:var(--bg2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:600px;max-height:92vh;overflow-y:auto;position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.8),0 0 60px rgba(57,255,20,0.05)}
+
+/* Header modal avec bannière */
+.pm-banner{height:200px;position:relative;overflow:hidden;border-radius:20px 20px 0 0}
+.pm-banner img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.pm-banner-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:linear-gradient(135deg,#0a0a0f,#0d1020,#1a1a2e)}
+.pm-banner-placeholder .pbt{font-family:'Rajdhani',sans-serif;font-size:42px;font-weight:700;color:var(--green);text-shadow:0 0 30px var(--glow),0 0 60px rgba(57,255,20,0.3);letter-spacing:3px}
+.pm-banner-placeholder .pbs{font-size:11px;color:#444;letter-spacing:4px;text-transform:uppercase}
+.pm-banner-grad{position:absolute;inset:0;background:linear-gradient(to top,var(--bg2) 0%,transparent 50%)}
+.pm-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.15);background:rgba(7,8,15,0.7);color:#aaa;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:10;backdrop-filter:blur(4px)}
+.pm-close:hover{border-color:var(--green3);color:var(--green)}
+
+/* Corps modal */
+.pm-body{padding:1.5rem 1.8rem 2rem}
+.pm-header{margin-bottom:1.2rem}
+.pm-badge-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.pm-badge{font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:4px;text-transform:uppercase}
+.pm-title{font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;color:var(--green);text-shadow:0 0 15px var(--glow);line-height:1}
+.pm-desc{color:#777;font-size:13px;line-height:1.6;margin-top:6px}
+
+/* Grille des prix */
+.pm-prices-label{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#555;margin:1.4rem 0 .8rem}
+.pm-prices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1.4rem}
+@media(min-width:480px){.pm-prices{grid-template-columns:repeat(4,1fr)}}
+.price-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.price-card:hover{border-color:var(--green3);transform:translateY(-2px)}
+.price-card.selected{border-color:var(--green);background:rgba(57,255,20,0.07);box-shadow:0 0 20px rgba(57,255,20,0.1)}
+.price-card.selected::after{content:'✓';position:absolute;top:6px;right:8px;font-size:10px;color:var(--green)}
+.pc-duration{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#666;margin-bottom:6px}
+.pc-price{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:var(--green);text-shadow:0 0 10px var(--glow);line-height:1}
+
+/* Séparateur */
+.pm-divider{border:none;border-top:1px solid var(--border);margin:1.2rem 0}
+
+/* Formulaire virement */
+.pm-form-title{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--green);text-shadow:0 0 8px var(--glow);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.pm-form-title span{color:#555;font-weight:400;letter-spacing:0;text-transform:none;font-size:11px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.form-group{margin-bottom:10px}
+.form-group label{font-size:11px;color:#555;display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:1px}
+.form-group input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:#e8e8f0;font-size:13px;outline:none;transition:border-color .2s}
+.form-group input:focus{border-color:var(--green3)}
+
+/* Bloc IBAN */
+.iban-block{background:var(--bg3);border:1px solid rgba(57,255,20,0.15);border-radius:12px;padding:1.1rem 1.2rem;margin:1.2rem 0}
+.iban-block-title{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);text-shadow:0 0 8px var(--glow);margin-bottom:.8rem;display:flex;align-items:center;gap:6px}
+.iban-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:12px}
+.iban-row:last-child{border-bottom:none}
+.iban-row .ik{color:#555}
+.iban-row .iv{color:#e8e8f0;font-family:monospace;font-size:12px;background:rgba(57,255,20,0.06);padding:2px 8px;border-radius:4px;border:1px solid rgba(57,255,20,0.12);cursor:pointer;transition:all .2s}
+.iban-row .iv:hover{background:rgba(57,255,20,0.12);border-color:rgba(57,255,20,0.3)}
+.iban-note{font-size:11px;color:#444;margin-top:.8rem;line-height:1.5;padding-top:.7rem;border-top:1px solid rgba(255,255,255,0.04)}
+.iban-note strong{color:var(--green);text-shadow:0 0 6px var(--glow)}
+
+/* Montant sélectionné recap */
+.pm-recap{background:rgba(57,255,20,0.05);border:1px solid rgba(57,255,20,0.15);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1.2rem;display:flex;justify-content:space-between;align-items:center}
+.pm-recap-label{font-size:12px;color:#666}
+.pm-recap-price{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700;color:var(--green);text-shadow:0 0 12px var(--glow)}
+
+/* Bouton confirmer */
+.btn-acheter{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--green3),var(--green));color:#000;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-acheter:hover{box-shadow:0 0 30px rgba(57,255,20,0.4);transform:translateY(-1px)}
+.btn-acheter:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* Succès */
+.pm-success{display:none;text-align:center;padding:2rem 1rem}
+.pm-success .big-icon{font-size:56px;margin-bottom:1rem;display:block}
+.pm-success h3{font-family:'Rajdhani',sans-serif;font-size:26px;color:var(--green);text-shadow:0 0 15px var(--glow);margin-bottom:.6rem}
+.pm-success p{font-size:13px;color:#777;line-height:1.7}
+
+/* REVIEWS */
+.reviews-section{background:var(--bg2);padding:5rem 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.reviews-inner{max-width:1100px;margin:0 auto}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.review-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1.3rem;position:relative;transition:border-color .2s}
+.review-card:hover{border-color:rgba(57,255,20,.3)}
+.review-quote{position:absolute;top:12px;right:14px;font-size:20px;color:var(--border)}
+.stars{color:var(--green);font-size:14px;margin-bottom:10px;text-shadow:0 0 8px var(--glow)}
+.review-text{font-size:13px;color:#aaa;line-height:1.6;margin-bottom:14px}
+.reviewer{display:flex;align-items:center;gap:10px}
+.reviewer-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.reviewer-name{font-size:13px;font-weight:600;color:var(--green);text-shadow:0 0 8px var(--glow)}
+.reviewer-meta{font-size:11px;color:#555}
+.product-tag{font-size:10px;padding:2px 7px;border-radius:3px;font-weight:600;margin-left:4px;background:var(--green3);color:#000;vertical-align:middle}
+
+/* PAYMENT SECTION */
+.payment-section{background:var(--bg);padding:5rem 2rem;border-top:1px solid var(--border)}
+.payment-inner{max-width:900px;margin:0 auto}
+.payment-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2.5rem;text-align:center}
+.payment-box p{color:#888;font-size:14px;line-height:1.6;max-width:500px;margin:0 auto 2rem}
+.payment-methods{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:1.5rem}
+.pay-method{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;width:130px;transition:border-color .2s}
+.pay-method:hover{border-color:var(--green3)}
+.pay-method .icon{font-size:24px}
+.pay-method span{font-size:12px;color:#888;font-weight:500}
+.pay-method.soon{opacity:.4}
+.pay-secure{font-size:11px;color:#444;margin-top:1rem}
+
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2rem;text-align:center}
+footer p{font-size:12px;color:#333}
+
+/* Notification copie */
+.copy-notif{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--green3);color:#000;padding:10px 22px;border-radius:8px;font-size:13px;font-weight:700;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none}
+.copy-notif.show{opacity:1}
+
+@media(max-width:600px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{border-right:none;border-bottom:1px solid var(--border)}
+  .nav-links{display:none}
+  .hero h1{font-size:48px}
+  .form-row{grid-template-columns:1fr}
+  .pm-body{padding:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NOTIFICATION COPIE -->
+<div class="copy-notif" id="copy-notif">✓ Copié !</div>
+
+<nav>
+  <div class="nav-logo">🌙 ECLIPSE <span>OFFICIAL</span></div>
+  <div class="nav-links">
+    <a href="#boutique">Boutique</a>
+    <a href="#paiement">Paiement</a>
+    <a href="#avis">Avis</a>
+    <a href="#" class="btn-discord">🎮 Discord</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">✦ Boutique Officielle</div>
+  <h1><span class="line1">ECLIPSE</span><span class="line2">OFFICIAL</span></h1>
+  <p class="hero-sub">Tes produits gaming premium. Livraison instantanée, prix imbattables.</p>
+  <div class="hero-btns">
+    <a href="#boutique" class="btn-primary">EXPLORER LA BOUTIQUE</a>
+    <a href="#" class="btn-secondary">🎮 REJOINDRE DISCORD</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num glow-text">1 200+</div>
+    <div class="stat-label">Clients satisfaits</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num glow-text">4,7/5</div>
+    <div class="stat-label">Avis positifs</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num glow-text">&lt; 5min</div>
+    <div class="stat-label">Livraison</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num glow-text">24/7</div>
+    <div class="stat-label">Support Discord</div>
+  </div>
+</div>
+
+<section id="boutique">
+  <div class="section-header">
+    <h2>🌙 Notre Boutique</h2>
+    <div class="underline"></div>
+    <p>Clique sur un produit pour voir les offres et commander</p>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<div class="payment-section" id="paiement">
+  <div class="payment-inner">
+    <div class="section-header">
+      <h2>💳 Paiement Sécurisé</h2>
+      <div class="underline"></div>
+    </div>
+    <div class="payment-box">
+      <p>Toutes nos transactions sont sécurisées. Virement bancaire disponible maintenant. PayPal et carte bancaire arrivent bientôt.</p>
+      <div class="payment-methods">
+        <div class="pay-method"><div class="icon">🏦</div><span>Virement</span></div>
+        <div class="pay-method soon"><div class="icon">🅿️</div><span>PayPal</span></div>
+        <div class="pay-method soon"><div class="icon">💳</div><span>Carte Visa</span></div>
+        <div class="pay-method soon"><div class="icon">💳</div><span>Mastercard</span></div>
+      </div>
+      <p class="pay-secure">🔒 Transactions sécurisées · Données protégées · Support 24/7</p>
+    </div>
+  </div>
+</div>
+
+<div class="reviews-section" id="avis">
+  <div class="reviews-inner">
+    <div class="section-header">
+      <h2>⭐ Avis Clients</h2>
+      <div class="underline"></div>
+      <p>Ce que nos clients pensent d'Eclipse</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Franchement le One Click c'est no brain, j'étais ban depuis 2 semaines et direct unban en 10 minutes après l'achat. Je savais même pas que c'était possible aussi vite frr, ça marche trop bien je recommande à 100%.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#0f2e28;color:#4ade80">MK</div>
+          <div><div class="reviewer-name">M4xKill3r <span class="product-tag">One Click</span></div><div class="reviewer-meta">Acheté il y a 3 jours · 1 semaine</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Direct unban avec le One Click, ça fait 1 mois que je l'utilise et zéro problème. Mon compte était HWID ban depuis des mois et maintenant je joue sans stress. Le support répond en DM si t'as un souci. Vraiment sérieux ce shop.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#14290a;color:#86efac">ZR</div>
+          <div><div class="reviewer-name">ZerøRage <span class="product-tag">One Click</span></div><div class="reviewer-meta">Acheté il y a 1 mois · Lifetime</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Le Unlock All marche parfaitement, tous les skins dispo instantanément dès que tu l'actives. Livraison en moins de 3 minutes. Staff disponible même à 2h du mat, c'est rare de voir ça. Je recommande.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#0f2e28;color:#4ade80">NX</div>
+          <div><div class="reviewer-name">N3xusPlay <span class="product-tag">Unlock All</span></div><div class="reviewer-meta">Acheté il y a 1 semaine · 1 mois</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">J'avais essayé plein d'autres shops avant Eclipse, y'a aucune comparaison. L'Astherial est stable, zéro crash, toujours up après les MàJ. Je rachète à chaque fois sans hésiter, confiance totale.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#14290a;color:#86efac">SH</div>
+          <div><div class="reviewer-name">Sh4dowrift <span class="product-tag">Astherial</span></div><div class="reviewer-meta">Client fidèle · x3</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">L'Elysian est incroyable, setup ultra simple même pour un débutant. Invisible côté spectateurs, j'ai demandé à des potes de check et ils ont rien vu. Prise en charge rapide quand j'avais une question. Top shop sans hésitation.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#0f2e28;color:#4ade80">VX</div>
+          <div><div class="reviewer-name">V0ltexFPS <span class="product-tag">Elysian</span></div><div class="reviewer-meta">Acheté il y a 5 jours · 1 semaine</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Mon pote m'a recommandé Eclipse et franchement j'aurais dû venir bien plus tôt. Le One Click spoofe direct sans galère, zero ban depuis que j'ai acheté. Le staff répond en moins de 5 min en DM, c'est ouf.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#14290a;color:#86efac">RV</div>
+          <div><div class="reviewer-name">R4venFR <span class="product-tag">One Click</span></div><div class="reviewer-meta">Acheté il y a 2 semaines · 1 mois</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">J'avais un ban permanent, j'avais plus espoir de rejouer. Un ami m'a parlé du One Click et là je comprends pourquoi tout le monde en parle. Unban direct, pas de prise de tête. Le meilleur investissement gaming que j'ai fait.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#0f2e28;color:#4ade80">LZ</div>
+          <div><div class="reviewer-name">LuckyZone77 <span class="product-tag">One Click</span></div><div class="reviewer-meta">Acheté il y a 4 jours · Lifetime</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Le Unlock All c'est juste fou, j'avais des skins à 100€ que j'aurais jamais pu me payer. Là j'ai tout, toute la collection. Livraison instantanée, aucun bug. Eclipse c'est clairement le meilleur shop du marché.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#14290a;color:#86efac">DR</div>
+          <div><div class="reviewer-name">DarkRift_ <span class="product-tag">Unlock All</span></div><div class="reviewer-meta">Acheté il y a 2 semaines · 1 mois</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Honnêtement je pensais que c'était une arnaque au début. J'ai quand même tenté et bah gg à moi, le One Click c'est réel. Mon HWID ban levé en moins d'un quart d'heure. Staff carré, livraison rapide. Je reviens c'est sûr.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#0f2e28;color:#4ade80">YK</div>
+          <div><div class="reviewer-name">YouKillMe <span class="product-tag">One Click</span></div><div class="reviewer-meta">Acheté il y a 6 jours · 1 semaine</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Eclipse Official · Tous droits réservés · Support via Discord</p>
+</footer>
+
+<!-- ===== MODAL PRODUIT ===== -->
+<div class="prod-overlay" id="prod-overlay" onclick="closeProdOutside(event)">
+  <div class="prod-modal" id="prod-modal">
+
+    <!-- Bannière -->
+    <div class="pm-banner" id="pm-banner"></div>
+    <button class="pm-close" onclick="closeProd()">✕</button>
+
+    <!-- Corps -->
+    <div class="pm-body">
+
+      <!-- Étape 1 : choix du prix -->
+      <div id="pm-step1">
+        <div class="pm-header">
+          <div class="pm-badge-row">
+            <span class="pm-badge" id="pm-badge"></span>
+          </div>
+          <div class="pm-title" id="pm-title"></div>
+          <div class="pm-desc" id="pm-desc"></div>
+        </div>
+
+        <div class="pm-prices-label">Choisir une durée</div>
+        <div class="pm-prices" id="pm-prices"></div>
+
+        <button class="btn-acheter" onclick="goToStep2()">
+          💳 Acheter maintenant
+        </button>
+      </div>
+
+      <!-- Étape 2 : formulaire + virement -->
+      <div id="pm-step2" style="display:none">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.2rem">
+          <button onclick="goToStep1()" style="background:none;border:1px solid var(--border);color:#888;padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--green3)'" onmouseout="this.style.borderColor='var(--border)'">← Retour</button>
+          <span style="font-size:13px;color:#555">Finalise ta commande</span>
+        </div>
+
+        <!-- Récap prix -->
+        <div class="pm-recap">
+          <div>
+            <div class="pm-recap-label">Produit sélectionné</div>
+            <div style="font-size:13px;color:#ccc;margin-top:2px" id="pm-recap-name"></div>
+          </div>
+          <div class="pm-recap-price" id="pm-recap-price"></div>
+        </div>
+
+        <!-- Infos client -->
+        <div class="pm-form-title">📋 Tes informations <span>Pour recevoir ton accès</span></div>
+        <div class="form-row">
+          <div class="form-group"><label>Pseudo / Prénom</label><input type="text" id="inp-name" placeholder="Ton pseudo"></div>
+          <div class="form-group"><label>Discord</label><input type="text" id="inp-discord" placeholder="pseudo#0000"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="inp-email" placeholder="ton@email.com"></div>
+
+        <hr class="pm-divider">
+
+        <!-- Bloc IBAN -->
+        <div class="iban-block">
+          <div class="iban-block-title">🏦 Coordonnées bancaires <span style="font-weight:400;color:#444;letter-spacing:0;text-transform:none;font-size:10px">(cliquer pour copier)</span></div>
+          <div class="iban-row">
+            <span class="ik">Bénéficiaire</span>
+            <span class="iv" onclick="copyText('TON NOM ICI', this)">TON NOM ICI</span>
+          </div>
+          <div class="iban-row">
+            <span class="ik">IBAN</span>
+            <span class="iv" onclick="copyText('TON IBAN ICI', this)">TON IBAN ICI</span>
+          </div>
+          <div class="iban-row">
+            <span class="ik">BIC / SWIFT</span>
+            <span class="iv" onclick="copyText('TON BIC ICI', this)">TON BIC ICI</span>
+          </div>
+          <div class="iban-note">
+            ⚠️ Mets <strong id="iban-ref-hint">ton pseudo Discord</strong> en référence du virement.<br>
+            Ton accès sera activé dans les <strong>5 minutes</strong> après confirmation du paiement.
+          </div>
+        </div>
+
+        <button class="btn-acheter" onclick="confirmProd()">
+          ✅ J'ai effectué le virement
+        </button>
+        <p style="font-size:11px;color:#444;text-align:center;margin-top:.8rem">En cliquant tu confirmes avoir effectué le virement du montant exact</p>
+      </div>
+
+      <!-- Succès -->
+      <div class="pm-success" id="pm-success">
+        <span class="big-icon">🎉</span>
+        <h3>Commande enregistrée !</h3>
+        <p>Ton virement a bien été pris en compte.<br>Envoie une capture de preuve en DM sur Discord.<br><br>Ton accès sera activé <strong style="color:var(--green)">sous 5 minutes</strong>.<br>Merci de ta confiance !</p>
+        <button onclick="closeProd()" style="margin-top:1.4rem;padding:10px 28px;border-radius:8px;border:1px solid var(--green3);background:transparent;color:var(--green2);font-size:13px;font-weight:600;cursor:pointer">Fermer</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ================================================================
+// ⚙️ CONFIGURATION — REMPLACE ICI TES VRAIES INFOS
+// ================================================================
+const CONFIG = {
+  beneficiaire: 'TON NOM ICI',   // ← ton prénom/nom
+  iban:         'TON IBAN ICI',  // ← ton IBAN (ex: FR76 xxxx xxxx)
+  bic:          'TON BIC ICI',   // ← ton BIC (ex: BNPAFRPP)
+};
+
+const PRODUCTS = [
+  {
+    id: 'oneclick',
+    name: 'One Click',
+    badge: 'HOT', badgeClass: 'badge-hot',
+    desc: 'Spoofing instantané. Unban direct et protection anti-détection avancée.',
+    img: '', // ← laisse vide pour le placeholder ou mets un lien vers ton image
+    prices: [
+      { l: '1 Jour',    p: 20  },
+      { l: '1 Semaine', p: 50  },
+      { l: '1 Mois',    p: 90  },
+      { l: 'Lifetime',  p: 120 },
+    ]
+  },
+  {
+    id: 'unlockall',
+    name: 'Unlock All',
+    badge: 'POPULAIRE', badgeClass: 'badge-pop',
+    desc: 'Débloque tous les skins et cosmétiques instantanément.',
+    img: '', // ← mets le chemin de ton image Unlock All ici
+    prices: [
+      { l: '1 Jour',    p: 15 },
+      { l: '1 Semaine', p: 35 },
+      { l: '1 Mois',    p: 60 },
+      { l: 'Lifetime',  p: 90 },
+    ]
+  },
+  {
+    id: 'astherial',
+    name: 'Astherial',
+    badge: 'NEW', badgeClass: 'badge-new',
+    desc: 'Le cheat premium indétectable. Stable sur toutes les mises à jour.',
+    img: '', // ← mets le chemin de ton image Astherial ici
+    prices: [
+      { l: '1 Jour',    p: 25  },
+      { l: '1 Semaine', p: 60  },
+      { l: '1 Mois',    p: 100 },
+      { l: 'Lifetime',  p: 150 },
+    ]
+  },
+  {
+    id: 'elysian',
+    name: 'Elysian',
+    badge: 'HOT', badgeClass: 'badge-hot',
+    desc: 'Setup ultra simple, invisible côté spectateurs. La référence.',
+    img: '', // ← mets le chemin de ton image Elysian ici
+    prices: [
+      { l: '1 Jour',    p: 25  },
+      { l: '1 Semaine', p: 60  },
+      { l: '1 Mois',    p: 100 },
+      { l: 'Lifetime',  p: 150 },
+    ]
+  },
+];
+
+// ================================================================
+// Init IBAN depuis config
+// ================================================================
+document.querySelectorAll('.iv').forEach((el, i) => {
+  const vals = [CONFIG.beneficiaire, CONFIG.iban, CONFIG.bic];
+  if(vals[i]) { el.textContent = vals[i]; el.setAttribute('onclick', `copyText('${vals[i]}', this)`); }
+});
+
+// ================================================================
+// Build product cards
+// ================================================================
+function buildCard(p) {
+  const minPrice = Math.min(...p.prices.map(x => x.p));
+  const hasBanner = p.img && !p.img.includes('ICI') && p.img !== '';
+
+  const bannerHtml = hasBanner
+    ? `<img src="${p.img}" alt="${p.name}">`
+    : `<div class="card-banner-placeholder">
+         <div class="bp-title">${p.name.toUpperCase()}</div>
+         <div class="bp-sub">Eclipse Service</div>
+       </div>`;
+
+  return `
+  <div class="product-card" onclick="openProd('${p.id}')">
+    <div class="card-banner">
+      ${bannerHtml}
+      <div class="card-banner-overlay"></div>
+    </div>
+    <span class="card-badge ${p.badgeClass}">${p.badge}</span>
+    <div class="card-body">
+      <div class="card-name">${p.name}</div>
+      <div class="card-desc">${p.desc}</div>
+      <div class="card-price-from">À partir de <span>${minPrice}€</span></div>
+      <button class="btn-voir">Voir les offres →</button>
+    </div>
+  </div>`;
+}
+
+document.getElementById('products-grid').innerHTML = PRODUCTS.map(buildCard).join('');
+
+// ================================================================
+// Modal produit
+// ================================================================
+let currentProd = null;
+let selectedPrice = null;
+
+function openProd(id) {
+  currentProd = PRODUCTS.find(p => p.id === id);
+  selectedPrice = currentProd.prices[0];
+
+  // Bannière
+  const banner = document.getElementById('pm-banner');
+  if(currentProd.img && !currentProd.img.includes('ICI') && currentProd.img !== '') {
+    banner.innerHTML = `<img src="${currentProd.img}" alt="${currentProd.name}"><div class="pm-banner-grad"></div>`;
+  } else {
+    banner.innerHTML = `
+      <div class="pm-banner-placeholder">
+        <div class="pbt">${currentProd.name.toUpperCase()}</div>
+        <div class="pbs">Eclipse Service</div>
+      </div>
+      <div class="pm-banner-grad"></div>`;
+  }
+
+  // Infos
+  const badge = document.getElementById('pm-badge');
+  badge.textContent = currentProd.badge;
+  badge.className = 'pm-badge ' + currentProd.badgeClass;
+  document.getElementById('pm-title').textContent = currentProd.name;
+  document.getElementById('pm-desc').textContent = currentProd.desc;
+
+  // Prix
+  renderPrices();
+
+  // Reset étapes
+  goToStep1(true);
+
+  document.getElementById('prod-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function renderPrices() {
+  document.getElementById('pm-prices').innerHTML = currentProd.prices.map((pr, i) => `
+    <div class="price-card ${i === 0 ? 'selected' : ''}" onclick="selectPrice(${i}, this)">
+      <div class="pc-duration">${pr.l}</div>
+      <div class="pc-price">${pr.p}€</div>
+    </div>
+  `).join('');
+}
+
+function selectPrice(i, el) {
+  document.querySelectorAll('.price-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPrice = currentProd.prices[i];
+}
+
+function goToStep1(silent) {
+  document.getElementById('pm-step1').style.display = 'block';
+  document.getElementById('pm-step2').style.display = 'none';
+  document.getElementById('pm-success').style.display = 'none';
+  if(!silent) document.querySelector('.prod-modal').scrollTop = 0;
+}
+
+function goToStep2() {
+  if(!selectedPrice) { alert('Sélectionne une durée !'); return; }
+  document.getElementById('pm-recap-name').textContent = `${currentProd.name} · ${selectedPrice.l}`;
+  document.getElementById('pm-recap-price').textContent = selectedPrice.p + '€';
+
+  // Met à jour l'IBAN block dynamiquement
+  updateIbanBlock();
+
+  document.getElementById('pm-step1').style.display = 'none';
+  document.getElementById('pm-step2').style.display = 'block';
+  document.getElementById('pm-success').style.display = 'none';
+  document.querySelector('.prod-modal').scrollTop = 0;
+}
+
+function updateIbanBlock() {
+  // Met les vraies valeurs depuis CONFIG
+  const rows = document.querySelectorAll('#pm-step2 .iban-row .iv');
+  const vals = [CONFIG.beneficiaire, CONFIG.iban, CONFIG.bic];
+  rows.forEach((el, i) => {
+    el.textContent = vals[i];
+    el.onclick = () => copyText(vals[i], el);
+  });
+}
+
+function confirmProd() {
+  const name = document.getElementById('inp-name').value.trim();
+  const discord = document.getElementById('inp-discord').value.trim();
+  const email = document.getElementById('inp-email').value.trim();
+  if(!name || !discord || !email) { alert('Remplis tous les champs !'); return; }
+
+  document.getElementById('pm-step2').style.display = 'none';
+  document.getElementById('pm-success').style.display = 'block';
+  document.querySelector('.prod-modal').scrollTop = 0;
+}
+
+function closeProd() {
+  document.getElementById('prod-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => {
+    document.getElementById('inp-name').value = '';
+    document.getElementById('inp-discord').value = '';
+    document.getElementById('inp-email').value = '';
+  }, 300);
+}
+
+function closeProdOutside(e) {
+  if(e.target === document.getElementById('prod-overlay')) closeProd();
+}
+
+// Copier dans le presse-papier
+function copyText(text, el) {
+  navigator.clipboard.writeText(text).then(() => {
+    const notif = document.getElementById('copy-notif');
+    notif.classList.add('show');
+    setTimeout(() => notif.classList.remove('show'), 2000);
+    const orig = el.style.background;
+    el.style.background = 'rgba(57,255,20,0.2)';
+    setTimeout(() => el.style.background = orig, 600);
+  });
+}
+</script>
+</body>
+</html>
